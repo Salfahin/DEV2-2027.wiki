@@ -1,6 +1,5 @@
 ---
 creation-date: 2026-10-27
-parent: "[[Dev II]]"
 ---
 # Template — Cahier des charges
 
