@@ -108,15 +108,26 @@ o	L'historisation multi-années des tournois au sein d'une même base de donnée
 ## 2.4. Règles métier
 
 •	RM-01 (Format et constitution des poules) : Les joueurs sont répartis par poules de 3 ou 4 joueurs. La constitution des poules n'est pas aléatoire : elle s'effectue via une méthode en serpentin basée sur les classements officiels des joueurs. Le système doit également veiller, dans la mesure du possible, à éviter de placer deux joueurs issus du même club dans une même poule.
+
 •	RM-02 (Format des matchs) : Un match se dispute au meilleur des 5 sets (3 sets gagnants de 11 points).
+
 •	RM-03 (Attribution des classements en poule) : Le classement dans une poule s'établit en comparant le nombre de victoires de chaque joueur (les points terrain ne sont pas pris en compte).
+
 •	RM-04 (Règles de départage en poule) : En cas d'égalité de victoires entre plusieurs joueurs d'une même poule, le départage s'effectue selon le cas de figure :
+
 1.	En cas d'égalité entre deux joueurs : La confrontation directe tranche immédiatement (le vainqueur du match opposant les deux joueurs est classé devant).
+
 2.	En cas d'égalité entre trois joueurs ou plus : On isole uniquement les matchs joués entre les joueurs concernés par l'égalité, et l'on applique l'ordre suivant :
-	Le rapport des sets (Sets gagnés / Sets perdus) dans les rencontres directes entre les joueurs à égalité.
-	Le rapport des points (Points gagnés / Points perdus) dans les rencontres directes entre les joueurs à égalité.
-	En cas d'égalité persistante, un tirage au sort est effectué par le juge-arbitre.
+
+a.	Le rapport des sets (Sets gagnés / Sets perdus) dans les rencontres directes entre les joueurs à égalité.
+
+b.	Le rapport des points (Points gagnés / Points perdus) dans les rencontres directes entre les joueurs à égalité.
+
+c.	En cas d'égalité persistante, un tirage au sort est effectué par le juge-arbitre.
+
+
 •	RM-05 (Qualification en tableau final) : Seuls les deux premiers de chaque poule sont qualifiés pour accéder au tableau à élimination directe.
+
 •	RM-06 (Protection et placement dans le tableau final) : Les premiers de poule bénéficient du statut de têtes de série. De plus, le premier et le deuxième d'une même poule sont placés dans des moitiés opposées de l'arbre du tableau afin de ne pouvoir se retrouver qu'en finale.
 
 
