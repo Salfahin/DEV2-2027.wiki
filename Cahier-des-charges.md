@@ -55,11 +55,12 @@ Objectif de cette section : avoir rapidement en tête les éléments et enjeux p
 
 ## 2.1. Vue d'ensemble du produit et de son environnement
 
-•	Environnement cible : L'application est utilisée le jour du tournoi par M. Delvaux et ses deux collègues (la table de marque) depuis un ordinateur ou une tablette.
-•	Fonctionnement hors-ligne : L'application fonctionne entièrement en réseau local sur l'ordinateur de la table de marque. Aucune connexion Internet n'est requise le jour du tournoi pour garantir la fiabilité et s'affranchir des aléas de réseau dans le gymnase.
-•	Systèmes existants / Interfaces :
-o	Importation des données : Capacité d'importer la liste des inscrits depuis un fichier bureautique (Excel ou CSV) fourni en amont.
-o	Affichage public : Mise à disposition d'une page d'affichage local destinée à être projetée sur un moniteur, un écran de télévision ou un vidéoprojecteur dans la salle pour que les participants suivent les poules et les résultats en temps réel.
+- Environnement cible : L'application est utilisée le jour du tournoi par M. Delvaux et ses deux collègues (la table de marque) depuis un ordinateur ou une tablette.
+- Fonctionnement hors-ligne : L'application fonctionne entièrement en réseau local sur l'ordinateur de la table de marque. Aucune connexion Internet n'est requise le jour du tournoi pour garantir la fiabilité et s'affranchir des aléas de réseau dans le gymnase.
+- Systèmes existants / Interfaces :	
+   1. Importation des données : Capacité d'importer la liste des inscrits depuis un fichier bureautique (Excel ou CSV) fourni en amont.
+   2. Affichage public : Mise à disposition d'une page d'affichage local destinée à être projetée sur un moniteur, un écran de télévision ou un vidéoprojecteur dans la salle pour que les participants suivent les poules et les résultats en temps réel.
+
 
 
 ## 2.2. Profils utilisateurs (acteurs)
