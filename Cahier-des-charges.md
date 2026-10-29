@@ -65,12 +65,17 @@ Objectif de cette section : avoir rapidement en tête les éléments et enjeux p
 
 ## 2.2. Profils utilisateurs (acteurs)
 
-•	Juge-arbitre / Table de marque (M. Delvaux et ses collègues) :
-o	Qui ils sont : Les organisateurs bénévoles de la compétition. Ce sont les seuls utilisateurs habilités à manipuler l'application.
-o	Attentes : Rapidité d'exécution, calcul automatique sans erreur des classements, gestion fluide des scores et des tableaux sous forte pression temporelle.
-o	Niveau informatique : Familiarité bureautique classique.
-o	Contraintes : Forte intensité le jour J, besoin d'une interface claire et tolérante aux erreurs.
-o	(Note : Les joueurs et les spectateurs consultent les résultats sur les affichages physiques ou l'écran de la salle, mais n'ont aucun accès direct à l'application).
+- Juge-arbitre / Table de marque (M. Delvaux et ses collègues) :
+
+ 1. Qui ils sont : Les organisateurs bénévoles de la compétition. Ce sont les seuls utilisateurs habilités à manipuler l'application.
+
+ 2. Attentes : Rapidité d'exécution, calcul automatique sans erreur des classements, gestion fluide des scores et des tableaux sous forte pression temporelle.
+
+ 3. Niveau informatique : Familiarité bureautique classique.
+
+ 4. Contraintes : Forte intensité le jour J, besoin d'une interface claire et tolérante aux erreurs.
+
+ 5. (Note : Les joueurs et les spectateurs consultent les résultats sur les affichages physiques ou l'écran de la salle, mais n'ont aucun accès direct à l'application).
 
 
 
