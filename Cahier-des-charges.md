@@ -52,43 +52,62 @@ Objectif de cette section : avoir rapidement en tête les éléments et enjeux p
 
 # 2. Description générale
 
-Objectif de cette section : donner les grandes lignes de la solution à réaliser.
 
 ## 2.1. Vue d'ensemble du produit et de son environnement
 
-- Systèmes existants avec lesquels la solution doit cohabiter ou communiquer
-- Interfaces avec ces systèmes
-- ...
+•	Environnement cible : L'application est utilisée le jour du tournoi par M. Delvaux et ses deux collègues (la table de marque) depuis un ordinateur ou une tablette.
+•	Fonctionnement hors-ligne : L'application fonctionne entièrement en réseau local sur l'ordinateur de la table de marque. Aucune connexion Internet n'est requise le jour du tournoi pour garantir la fiabilité et s'affranchir des aléas de réseau dans le gymnase.
+•	Systèmes existants / Interfaces :
+o	Importation des données : Capacité d'importer la liste des inscrits depuis un fichier bureautique (Excel ou CSV) fourni en amont.
+o	Affichage public : Mise à disposition d'une page d'affichage local destinée à être projetée sur un moniteur, un écran de télévision ou un vidéoprojecteur dans la salle pour que les participants suivent les poules et les résultats en temps réel.
+
 
 ## 2.2. Profils utilisateurs (acteurs)
 
-Pour chaque type d'utilisateur : qui il est, ce qu'il attend du système, son niveau de familiarité avec l'informatique, ses contraintes particulières.
+•	Juge-arbitre / Table de marque (M. Delvaux et ses collègues) :
+o	Qui ils sont : Les organisateurs bénévoles de la compétition. Ce sont les seuls utilisateurs habilités à manipuler l'application.
+o	Attentes : Rapidité d'exécution, calcul automatique sans erreur des classements, gestion fluide des scores et des tableaux sous forte pression temporelle.
+o	Niveau informatique : Familiarité bureautique classique.
+o	Contraintes : Forte intensité le jour J, besoin d'une interface claire et tolérante aux erreurs.
+o	(Note : Les joueurs et les spectateurs consultent les résultats sur les affichages physiques ou l'écran de la salle, mais n'ont aucun accès direct à l'application).
+
+
 
 ## 2.3. Périmètre
 
-Ce qui est inclus, et ce qui est explicitement exclu. Cet élément est important à préciser afin d'éviter les dérives de périmètre et les débordements de budget !
+•	Inclus :
+o	La gestion des inscriptions et l'émargement des joueurs intégrant le contrôle du paiement sur place (tarif de 8 € par tableau) : le système permet d'identifier clairement les joueurs en situation d'impayé bloquant leur participation et d'isoler cette liste.
+o	La génération et la gestion des poules (3 à 4 joueurs).
+o	La saisie des scores de poules et le calcul automatique des classements (règles de départage).
+o	La génération automatique du tableau final à élimination directe.
+o	L'attribution et le suivi des tables de match.
+o	L'affichage public des poules et des matchs via un écran local (sans dépendance Internet).
+•	Exclus (Validé avec le client) :
+o	L'accès direct à l'application par les joueurs ou les spectateurs (usage strictement interne à la table de marque).
+o	La gestion de la buvette et de la logistique matérielle (nombre physique de barrières ou de tables).
+o	L'historisation multi-années des tournois au sein d'une même base de données active.
 
-Les exclusions doivent avoir été validées avec le client.
+
 
 ## 2.4. Règles métier
 
-Les règles métier sont les informations relatives au domaine du projet, qui devront être respectées par la solution.
+•	RM-01 (Format et constitution des poules) : Les joueurs sont répartis par poules de 3 ou 4 joueurs. La constitution des poules n'est pas aléatoire : elle s'effectue via une méthode en serpentin basée sur les classements officiels des joueurs. Le système doit également veiller, dans la mesure du possible, à éviter de placer deux joueurs issus du même club dans une même poule.
+•	RM-02 (Format des matchs) : Un match se dispute au meilleur des 5 sets (3 sets gagnants de 11 points).
+•	RM-03 (Attribution des classements en poule) : Le classement dans une poule s'établit en comparant le nombre de victoires de chaque joueur (les points terrain ne sont pas pris en compte).
+•	RM-04 (Règles de départage en poule) : En cas d'égalité de victoires entre plusieurs joueurs d'une même poule, le départage s'effectue selon le cas de figure :
+1.	En cas d'égalité entre deux joueurs : La confrontation directe tranche immédiatement (le vainqueur du match opposant les deux joueurs est classé devant).
+2.	En cas d'égalité entre trois joueurs ou plus : On isole uniquement les matchs joués entre les joueurs concernés par l'égalité, et l'on applique l'ordre suivant :
+	Le rapport des sets (Sets gagnés / Sets perdus) dans les rencontres directes entre les joueurs à égalité.
+	Le rapport des points (Points gagnés / Points perdus) dans les rencontres directes entre les joueurs à égalité.
+	En cas d'égalité persistante, un tirage au sort est effectué par le juge-arbitre.
+•	RM-05 (Qualification en tableau final) : Seuls les deux premiers de chaque poule sont qualifiés pour accéder au tableau à élimination directe.
+•	RM-06 (Protection et placement dans le tableau final) : Les premiers de poule bénéficient du statut de têtes de série. De plus, le premier et le deuxième d'une même poule sont placés dans des moitiés opposées de l'arbre du tableau afin de ne pouvoir se retrouver qu'en finale.
 
-*Exemples :*
-
-- *RM-xx : Une période de cours dure 60 minutes.*
-- *RM-xx : Un employé a droit à 25 jours de congé par an.*
-- *RM-xx : Une réservation peut être annulée sans frais jusqu'à 24h à l'avance.*
-- *RM-xx : Les enfants de moins de 12 ans voyagent gratuitement.*
-
-Où placer une règle métier ?
-
-- Si elle concerne **plusieurs fonctionnalités**, elle est décrite ici, avec un identifiant, et les exigences y font référence.
-- Si elle ne concerne **qu'une seule fonctionnalité**, elle peut être décrite directement dans les exigences de cette fonctionnalité.
-
-Une règle ne doit jamais être décrite à deux endroits.
 
 ## 2.5. Données
+
+
+
 
 Cette section est le référentiel des informations gérées par le système. Chaque donnée est décrite **une seule fois** ici ; les fonctionnalités y font ensuite référence.
 
