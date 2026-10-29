@@ -82,15 +82,25 @@ Objectif de cette section : avoir rapidement en tête les éléments et enjeux p
 ## 2.3. Périmètre
 
 •	Inclus :
+
 o	La gestion des inscriptions et l'émargement des joueurs intégrant le contrôle du paiement sur place (tarif de 8 € par tableau) : le système permet d'identifier clairement les joueurs en situation d'impayé bloquant leur participation et d'isoler cette liste.
+
 o	La génération et la gestion des poules (3 à 4 joueurs).
+
 o	La saisie des scores de poules et le calcul automatique des classements (règles de départage).
+
 o	La génération automatique du tableau final à élimination directe.
+
 o	L'attribution et le suivi des tables de match.
+
 o	L'affichage public des poules et des matchs via un écran local (sans dépendance Internet).
+
 •	Exclus (Validé avec le client) :
+
 o	L'accès direct à l'application par les joueurs ou les spectateurs (usage strictement interne à la table de marque).
+
 o	La gestion de la buvette et de la logistique matérielle (nombre physique de barrières ou de tables).
+
 o	L'historisation multi-années des tournois au sein d'une même base de données active.
 
 
