@@ -1,25 +1,36 @@
 ---
 creation-date: 2026-10-27
 ---
-# Template — Cahier des charges
+# Cahier des charges — Gestion du tournoi de tennis de table du TTC Les Raquettes du Bois
 
-*Dans ce template, seuls les titres sont à conserver : supprimez les explications et les exemples avant d'y ajouter le contenu propre à votre projet*
+  
 
-*Bien que divers exemples dans différents domaines sont présentés dans ce document, l'exemple principal utilisé concerne un système de prise de rendez-vous dans un cabinet médical.*  
-
-*Ce template a été rédigé le 27/09/2026 par V. Van den Schrieck dans sa version initiale, et corrigé/amélioré par interaction avec l'outil IA Claude Opus 5.5. (Moyen) le même jour (détection des incohérences et typos + diverses suggestions dont l'usage d'une convention d'identification)
+  
 
 # Informations sur le document
 
-- Titre
-- Auteurs
-- Historique : dates des différentes versions, et modifications apportées à chaque version
-- Date de validation par le client
-- ...
+  
+
+- Titre : Cahier des charges — Gestion du tournoi de tennis de table du TTC Les Raquettes du Bois
+
+- Auteurs : Groupe 2TL2-5
+
+- Date de validation par le client : *En attente de validation par M. Delvaux*
+
+| **Version** | **Date** | **Modification** |
+| --- | --- | --- |
+| 1.0 | 29/10/2026 | Première version suite à l'entretien avec le client |
+
+
+  
 
 ## Conventions d'identification
 
+  
+
 Chaque élément du cahier des charges reçoit un identifiant unique. Ces identifiants permettent d'y faire référence partout : dans le document lui-même, dans les diagrammes UML, les tests, les issues GitHub et lors de la recette.
+
+  
 
 | Élément | Format | Exemple |
 | --- | --- | --- |
@@ -28,28 +39,69 @@ Chaque élément du cahier des charges reçoit un identifiant unique. Ces identi
 | Fonctionnalité | F-xx | F-03 |
 | Exigence fonctionnelle | EF-xx.y (xx = numéro de la fonctionnalité) | EF-03.2 |
 | Exigence non fonctionnelle | ENF-xx | ENF-04 |
+| Question ouverte | Q-xx | Q-05 |
+
 
 # 1. Contexte
 
-Objectif de cette section : avoir rapidement en tête les éléments et enjeux principaux permettant de comprendre le reste du document.
+  
 
 ## 1.1. Présentation du client / de l'entreprise
 
-- Présentation du client
-- Présentation de son contexte métier et de ses enjeux
+  
+
+L'Open de la Saint-Nicolas est un tournoi de tennis de table organisé par le TTC Les Raquettes du Bois situé à Ottignies. La gestion entière du tournoi est orchestrée par le directeur M. Delvaux accompagné de deux membres du comité. La compétition accueille, au début du mois de décembre, une centaine de joueurs venus de toute la province. Elle démarre avec des poules le matin et se termine par une phase à élimination directe l'après-midi.
+
+  
+  
 
 ## 1.2. Présentation du projet
 
-- Problématique à solutionner : quelle est la situation actuelle, et quels problèmes pose-t-elle ?
-- Présentation des parties prenantes (client, prestataires, ...)
-- Présentation des grandes lignes du projet
+  
+
+**Situation actuelle.** L'organisation et la coordination du tournoi sont assurées par M. Delvaux (gestion des inscriptions, tirage des poules et préparation des feuilles de match) aidé de deux membres du comité le jour J pour la table de marque. Cette organisation repose sur des fichiers Excel conçus en interne et fait face à plusieurs contraintes :
+
+- La fiabilité et le risque d'erreur : Le fichier Excel actuel manque de stabilité et génère parfois des erreurs dans le calcul des classements de poules. Avec une centaine de joueurs répartis en poules le matin suivi du tableau à élimination directe l'après-midi, la moindre erreur fausse l'ensemble du tournoi et entraîne des contestations.
+
+- La gestion du temps et la capacité d'accueil : Le tournoi est soumis à une contrainte horaire stricte avec une mise à disposition de la salle limitée de 9 h à 20 h. L'infrastructure disponible est fixée par convention à 12 tables, et le règlement du tournoi impose exclusivement des matchs en simple (soit une capacité maximale de 24 joueurs en simultané, avec un arbitre par table). Cette limite d'équipements impose une rotation continue et sans temps mort des rencontres pour faire passer l'ensemble des matchs dans la journée.
+
+  
+
+**Parties prenantes.**
+
+| **Partie prenante** | **Rôle** |
+|---|---|
+| **M. Delvaux (Coordonnateur & Client principal)** | Responsable de la préparation globale, des inscriptions, de la constitution des poules et de l'édition des feuilles de match. Il est le commanditaire direct de la solution informatique.|
+| **Les membres du comité (Bénévoles à la table de marque)** | Deux personnes chargées d'encoder les scores en direct le jour J et de gérer les appels des joueurs sur place. |
+| **L'équipe informatique** | Prestataires. Réalise l'application |
+| **Les participants** | Environ 100 joueurs qui s'affrontent lors de la compétition et qui consultent l'affichage des résultats et des classements de poules/tableaux. |
+| **La Fédération provinciale** | Récupère les résultats officiels des matchs (numéros de licence des deux joueurs et score) pour la mise à jour des classements fédéraux individuels. |
+
+  
+
+**Grandes lignes du projet.** Une application web qui gère entièrement le tournoi, de l'inscription aux résultats.
+
+  
 
 ## 1.3. Objectifs du projet
 
-- Ce que le projet permet concrètement de résoudre. Chaque objectif doit être mesurable.
-- Plus-value de la réalisation : qu'est-ce que le client va gagner avec ce projet ? Idéalement quantifiable.
-- Risques en cas de non-réalisation, alternatives possibles.
+  
 
+1. Automatiser la gestion intégrale de la compétition: de la gestion des inscriptions à la constitution des poules.
+
+2. Assurer la fiabilité du calcul des classements, en particulier pour la gestion complexe des cas de départage où le système actuel sous Excel fait défaut.
+
+3. Simplifier l'édition opérationnelle: impression des feuilles de match, encodage des scores et génération propre du tableau final à élimination directe.
+
+  
+
+**Plus-value attendue.** Élimination des erreurs de classement et des contestations le jour du tournoi ; gain de temps pour l'organisateur en évitant les vérifications nocturnes précédant la compétition ; suppression du travail de recopie manuelle des résultats destinés à la fédération provinciale (plusieurs heures économisées après l'événement).
+
+  
+
+**Risques en cas de non-réalisation, alternatives.** Persistance des dysfonctionnements du fichier Excel actuel et risque permanent d'erreurs de classement le jour J ; maintien de la vérification manuelle éprouvante la nuit précédant la compétition. L'alternative consisterait à poursuivre avec l'outil Excel et ses problèmes de stabilité, au détriment de la fiabilité de l'événement.
+
+  
 # 2. Description générale
 
 
@@ -301,18 +353,13 @@ Sur quelles bases le client acceptera-t-il la livraison ?
 
 # 8. Maintenance *(optionnel)*
 
-Qui corrige les anomalies après la livraison, et pendant combien de temps ? Comment le client demande-t-il des évolutions ? Comment cela est-il facturé? 
-
+L'équipe informatique s'occupe de corriger toutes les anomalies non conformes au cahier des charges signalées jusqu'à la défense du projet en janvier. 
+  
 # 9. Questions ouvertes
 
-Les points qui ne sont pas encore tranchés et qui doivent être clarifiés avec le client. Pour chaque question : à qui la poser, et quelles parties du document seront impactées par la réponse.
-
-Mieux vaut une question ouverte clairement identifiée qu'une supposition présentée comme une exigence.
+| **ID** | **Question** | **À qui** | **Éléments impactés** | **Statut** |
+|---|---|---|---|---|
 
 # 10. Glossaire
 
-Les termes métier et les abréviations utilisés dans le document, avec leur définition.
-
 # Annexes
-
-Maquettes détaillées, exemples de données, schémas, comptes rendus ou transcripts des échanges avec le client, ...
