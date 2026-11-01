@@ -337,8 +337,8 @@ Le budget n'a pas été abordé lors de l'entretien avec le client.
 Il sera approximé par rapport aux heures convenues par l'équipe de développement.
  
 | Lot | Contenu | Heures prévues |
-| --- | --- | --- | --- |
-| Analyse et conception | Cahier des charges, modélisation, maquettes | — | [à compléter] |
+| --- | --- | --- |
+| Analyse et conception | Cahier des charges, modélisation, maquettes | [à compléter] |
 | MVP | Inscriptions, paiements, poules, scores, classements, journal | [à compléter] |
 | Version intermédiaire | Pilotage des matchs, abandons, tableau final, vue d'ensemble | [à compléter] |
 | Version finale | Écran d'affichage, document fédération, documentation utilisateur | [à compléter] |
