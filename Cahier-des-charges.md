@@ -320,36 +320,74 @@ Les exigences non fonctionnelles doivent également pouvoir être vérifiées. P
 | *ENF-03* | *Page d'accueil chargée en moins d'une seconde* | *Mesure du temps de chargement sur 100 requêtes, avec la connexion du client* |
 
 # 4. Contraintes
-
-Indiquez ici les éléments qui sont imposés dans le projet : des contraintes internes ou externes qui limitent ou imposent des choix techniques (ex : choix d'un langage de programmation, intégration à une base de données existante), ou qui auront un impact sur le déroulement du projet (ex : délai, contraintes de confidentialité, ...). Les contraintes peuvent également être réglementaires ou législatives (ex : RGPD, documentation aux normes ISO en vigueur, ...).
-
-Attention : une technologie ne figure ici que si elle est **réellement imposée** par le client ou par l'environnement. Sinon, c'est un choix de conception, qui n'a pas sa place dans le cahier des charges.
-
+ 
+- **Règlement du tournoi.** Le règlement du club (douze pages, dont les articles 5 et 7 cités lors de l'entretien) fait foi : l'outil applique le règlement tel qu'il est écrit et n'invente aucune règle. Le client ne transmet pas le règlement complet : les points sont clarifiés par questions précises, et chaque clarification est consignée en annexe et rattachée à la règle métier concernée.
+- **Format de la fédération provinciale.** Les résultats transmis à la fédération doivent comporter, pour chaque match, les numéros de licence des deux joueurs et le score final set par set. Le modèle exact du formulaire sera fourni par le client.
+- **Protection des données personnelles (RGPD).** Le système traite des données personnelles (nom, prénom, numéro de licence, club, classement). Leur accès est limité au comité (3 personnes) ; l'écran d'affichage destiné aux joueurs ne montre que les informations nécessaires (noms, tables). La durée de conservation reste à définir.
+- **Utilisateurs non informaticiens.** Les deux bénévoles (Jacques et René) ne sont pas informaticiens : l'outil doit être utilisable sans formation technique, avec des étapes claires et une interface sobre, sans couleurs ni éléments superflus.
+- **Répartition des droits au sein du comité.** Seul le président (Marc Delvaux) peut changer un joueur de poule ou modifier le tableau final ; les deux bénévoles encodent et corrigent les scores et vérifient les paiements. Toute modification est tracée avec son auteur et l'heure.
+- **Exploitation en direct, sur une seule journée.** L'Open se déroule en une journée (installation à 8h30, fin vers 19h-20h) : l'outil doit rester disponible pendant toute la journée et ne perdre aucune donnée encodée. Aucune maintenance n'est possible pendant le tournoi.
+- **Échéance fixe.** L'outil doit être livré, testé et validé avant l'Open de la Saint-Nicolas (date exacte à confirmer) : cette date ne peut pas être déplacée.
+- **Disponibilité du client.** Le client souhaite tester chaque version « sur des cas réels » et vérifier chaque détail avant de valider : sa disponibilité pour les démos et la recette conditionne le planning.
+- **Technologies.** Aucune technologie (langage, base de données, hébergement) n'a été imposée par le client lors de l'entretien : ces choix relèvent de la conception. L'exercice nécessité néanmoins l'usage de Python comme langage de programmation
+ 
 # 5. Budget
-
-Quel est le budget (éventuellement en heures de travail) prévu pour ce projet ?
-
+ 
+Le budget n'a pas été abordé lors de l'entretien avec le client.
+Il sera approximé par rapport aux heures convenues par l'équipe de développement.
+ 
+| Lot | Contenu | Heures prévues |
+| --- | --- | --- | --- |
+| Analyse et conception | Cahier des charges, modélisation, maquettes | — | [à compléter] |
+| MVP | Inscriptions, paiements, poules, scores, classements, journal | [à compléter] |
+| Version intermédiaire | Pilotage des matchs, abandons, tableau final, vue d'ensemble | [à compléter] |
+| Version finale | Écran d'affichage, document fédération, documentation utilisateur | [à compléter] |
+| Tests et recette | Tests sur cas réels, correction des anomalies, tournoi test | [à compléter] |
+| Gestion de projet | Réunions, démos, suivi | — | [à compléter] |
+ 
+Les fonctionnalités de priorité « souhaitable » sont les premières à être sacrifiées en cas de dépassement du budget.
+ 
 # 6. Livrables et planning
-
+ 
 ## 6.1. Livrables
-
-Ce qui sera remis au client : application, code source, documentation utilisateur, package installable, ...
-
+ 
+- L'application de gestion de tournoi, installée et prête à l'emploi.
+- Le code source, avec les instructions d'installation et de configuration.
+- La documentation utilisateur : guide pas à pas, rédigé pour des non-informaticiens (Jacques et René), couvrant les tâches du jour du tournoi (encoder un joueur, suivre les paiements, encoder et corriger un score, déclarer un abandon, générer le document pour la fédération).
+- Le document type destiné à la fédération, généré par l'application.
+- Le jeu de données de test et le cahier de recette, utilisés pour la validation.
+ 
 ## 6.2. Échéances
-
-Les différentes échéances intermédiaires et finales du projet, sous forme d'un calendrier ou d'un diagramme de type Gantt.
-
+ 
+Les dates sont à fixer en remontant depuis la date du tournoi de la Saint-Nicolas.
+ 
+| Jalon | Contenu | Date |
+| --- | --- | --- |
+| J0 — Validation du cahier des charges | Validation écrite par le client, questions ouvertes critiques tranchées | [à définir] |
+| J1 — MVP | démo au client | [à définir] |
+| J2 — Version intermédiaire | démo et test sur cas réels | [à définir] |
+| J3 — Version finale | documentation utilisateur | [à définir] |
+| J4 — Recette finale | Validation par le client | [à définir] |
+| J5 — Tournoi test | Simulation d'une journée avec le comité, avant l'Open | [à définir] |
+| J6 — Open de la Saint-Nicolas | Mise en service le jour du tournoi | [date à confirmer] |
+ 
 ## 6.3. Retours vers le client
-
-Les moments prévus pour les démos et les échanges avec le client afin d'obtenir son feedback.
-
+ 
+- **Après la rédaction du cahier des charges (J0)** : relecture et validation par Marc Delvaux, avec les questions ouvertes de la section 9.
+- **Démo du MVP (J1)** : le client teste la phase de poules sur des cas réels (classements, départages à trois joueurs ou plus) et confirme la direction du projet.
+- **Démo de la version intermédiaire (J2)** : test des abandons, du tableau final et de la vue d'ensemble sur des cas réels fournis par le client.
+- **Test d'utilisabilité avec Jacques et René** : chaque bénévole réalise seul les tâches courantes, sans aide, pour valider la simplicité de l'interface.
+- **Recette finale (J4) et tournoi test (J5)** : validation.
+- **Clarifications du règlement** : au fil de l'eau, par questions précises adressées à Marc Delvaux ; les réponses sont consignées en annexe et rattachées aux règles métier concernées.
+ 
 # 7. Validation du projet
-
-Sur quelles bases le client acceptera-t-il la livraison ?
-
-- Qui effectue la validation (recette), et à quel(s) moment(s) (MVP, versions intermédiaires, version finale) ?
-- Sur quelle base : (ex : les critères d'acceptation de la section 3, ou une version plus complète définie dans un autre document annexe, ou ...) 
-- Comment les anomalies sont-elles signalées et suivies ? Elles doivent citer l'identifiant de l'exigence concernée (ex : EF-01.3).
+ 
+- **Qui valide et quand.** La validation est prononcée par Marc Delvaux, président du club et seul décideur. Jacques et René participent aux tests d'utilisabilité. La recette est réalisée en trois étapes : MVP (J1, fonctionnalités du MVP), version intermédiaire (J2) et version finale (J4, toutes les fonctionnalités indispensables puis souhaitables).
+- **Sur quelle base.** La validation s'appuie sur :
+  - les critères d'acceptation, au minimum un par exigence des fonctionnalités indispensables ;
+  - la vérification des exigences non fonctionnelles, selon les modalités indiquées dans le tableau ;
+  - des cas réels fournis par le client (par exemple les résultats d'un tournoi précédent) : les classements, abandons et tableaux calculés par l'outil sont comparés au règlement, en particulier le départage à trois joueurs ou plus , les abandons et la construction du tableau final.
+- **Conditions d'acceptation.** La version finale est acceptée lorsque tous les critères d'acceptation des fonctionnalités indispensables sont satisfaits et qu'aucune anomalie bloquante ou majeure n'est ouverte. Les anomalies mineures restantes sont listées et planifiées.
 
 # 8. Maintenance *(optionnel)*
 
