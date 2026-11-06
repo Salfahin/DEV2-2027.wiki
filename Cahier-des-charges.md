@@ -178,7 +178,8 @@ D-01 Joueur
 •	Origine : Importation d'un fichier Excel/CSV en amont ou saisie manuelle sur place.
 •	Conservation et Confidentialité : Supprimé ou anonymisé automatiquement par le système via une tâche programmée 30 jours après la fin du tournoi. Données strictement confidentielles.
 
-| ** Opération ** | ** Acteur ** | ** Fonctionnalité ** |
+| **Opération** | **Acteur** | **Fonctionnalité** |
+|---|---|
 | Créer/Importer | Organisateur | F-01 |
 | Consulter | Organisateur | F-01, F-05 |
 | Pointer (Présence et Paiement) | Organisateur | F-01 |
@@ -189,7 +190,8 @@ D-02 Poule
 •	Volume : Environ 25 à 30 poules par tournoi.
 •	Origine : Généré automatiquement par l'application selon l'algorithme du serpentin par classement et la règle d'éloignement des clubs (RM-01).
 
-| ** Opération ** | ** Acteur ** | ** Fonctionnalité ** |
+| **Opération** | **Acteur** | **Fonctionnalité** |
+|---|---|
 | Générer/Modifier | Organisateur | F-02 |
 | Consulter | Organisateur | F-02, F-05 |
 
@@ -198,7 +200,8 @@ D-03 Match
 •	Volume : Environ 250 à 350 matchs au total sur la journée.
 •	Origine : Généré automatiquement lors de la création des poules et des tableaux.
 
-| ** Opération ** | ** Acteur ** | ** Fonctionnalité ** |
+| **Opération** | **Acteur** | **Fonctionnalité** |
+|---|---|
 | Affecter une table/Saisir score | Organisateur | F-03 |
 | Consulter | Organisateur | F-03, F-05 |
 
