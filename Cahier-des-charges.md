@@ -142,28 +142,6 @@ L'Open de la Saint-Nicolas est un tournoi de tennis de table organisé par le TT
 | L'attribution et le suivi des tables de match. |
 | L'affichage public des poules et des matchs via un écran local (sans dépendance Internet). |
 
-•	Inclus :
-
-o	La gestion des inscriptions et l'émargement des joueurs intégrant le contrôle du paiement sur place (tarif de 8 € par tableau) : le système permet d'identifier clairement les joueurs en situation d'impayé bloquant leur participation et d'isoler cette liste.
-
-o	La génération et la gestion des poules (3 à 4 joueurs).
-
-o	La saisie des scores de poules et le calcul automatique des classements (règles de départage).
-
-o	La génération automatique du tableau final à élimination directe.
-
-o	L'attribution et le suivi des tables de match.
-
-o	L'affichage public des poules et des matchs via un écran local (sans dépendance Internet).
-
-•	Exclus (Validé avec le client) :
-
-o	L'accès direct à l'application par les joueurs ou les spectateurs (usage strictement interne à la table de marque).
-
-o	La gestion de la buvette et de la logistique matérielle (nombre physique de barrières ou de tables).
-
-o	L'historisation multi-années des tournois au sein d'une même base de données active.
-
 
 
 ## 2.4. Règles métier
@@ -194,31 +172,37 @@ c.	En cas d'égalité persistante, un tirage au sort est effectué par le juge-a
 
 ## 2.5. Données
 
+D-01 Joueur
+•	Contenu : Nom, Prénom, Club d'origine, Numéro de licence (indispensable pour l'export fédéral), Classement officiel / Nombre de points (si applicable), Statut de présence (Présent / Absent), Statut du paiement des 8 € (Payé / Impayé).
+•	Volume : Environ 100 joueurs par édition.
+•	Origine : Importation d'un fichier Excel/CSV en amont ou saisie manuelle sur place.
+•	Conservation et Confidentialité : Supprimé ou anonymisé automatiquement par le système via une tâche programmée 30 jours après la fin du tournoi. Données strictement confidentielles.
+
+| ** Opération ** | ** Acteur ** | ** Fonctionnalité ** |
+| Créer/Importer | Organisateur | F-01 |
+| Consulter | Organisateur | F-01, F-05 |
+| Pointer (Présence et Paiement) | Organisateur | F-01 |
+| Anonymiser / Purger | Système (Automatique) | F-07 |
+
+D-02 Poule
+•	Contenu : Numéro de poule, liste des joueurs rattachés (D-01), liste des matchs de la poule (D-03), classement actualisé selon les règles de victoires (RM-03) et de départage (RM-04).
+•	Volume : Environ 25 à 30 poules par tournoi.
+•	Origine : Généré automatiquement par l'application selon l'algorithme du serpentin par classement et la règle d'éloignement des clubs (RM-01).
+
+| ** Opération ** | ** Acteur ** | ** Fonctionnalité ** |
+| Générer/Modifier | Organisateur | F-02 |
+| Consulter | Organisateur | F-02, F-05 |
+
+D-03 Match
+•	Contenu : Identifiant, Phase (Poule / 16e / 8e / Quarts / Demi / Finale), Joueur 1 (D-01), Joueur 2 (D-01), Table attribuée, Score détaillé par set, Vainqueur (D-01), Statut (À venir, En cours, Terminé).
+•	Volume : Environ 250 à 350 matchs au total sur la journée.
+•	Origine : Généré automatiquement lors de la création des poules et des tableaux.
+
+| ** Opération ** | ** Acteur ** | ** Fonctionnalité ** |
+| Affecter une table/Saisir score | Organisateur | F-03 |
+| Consulter | Organisateur | F-03, F-05 |
 
 
-
-Cette section est le référentiel des informations gérées par le système. Chaque donnée est décrite **une seule fois** ici ; les fonctionnalités y font ensuite référence.
-
-On décrit les informations telles que le client les voit, pas leur stockage technique : pas de tables, de types SQL ni de choix de base de données (cela relève de la conception).
-
-Pour chaque donnée, préciser :
-
-- son contenu (les informations qui la composent) et les règles qui s'y appliquent (unicité, champs facultatifs, formats) ;
-- les volumes attendus ;
-- son origine : saisie dans le système, ou reprise de données existantes (ex : un fichier Excel du client à importer) ;
-- sa durée de conservation et son niveau de confidentialité ;
-- les opérations permises : quel acteur, par quelle fonctionnalité. Nommez les opérations en termes métier : on *annule* une réservation, on *désactive* un compte, on *anonymise* des données personnelles... plutôt que de les « supprimer ».
-
-*Exemple :*
-
-> ***D-02 Rendez-vous*** *Contenu : date, heure, type de rendez-vous (voir RM-05),patient  concerné (D-01).* *Volume : environ 30 rendez-vous par jour.* *Conservation : 5 ans (obligation légale du cabinet médical).*
-> 
-> | *Opération* | *Acteur* | *Fonctionnalité* |
-> | --- | --- | --- |
-> | *Créer* | *Patient, secrétariat* | *F-01, F-04* |
-> | *Consulter* | *Patient (ses rendez-vous), médecin, secrétariat* | *F-02, F-03* |
-> | *Annuler* | *Patient (jusqu'à 24h avant), secrétariat* | *F-02, F-04* |
-> | *Modifier* | *— (on annule puis on reprend un rendez-vous)* | *—* |
 
 # 3. Exigences
 
