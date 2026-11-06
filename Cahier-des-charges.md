@@ -133,6 +133,15 @@ L'Open de la Saint-Nicolas est un tournoi de tennis de table organisé par le TT
 
 ## 2.3. Périmètre
 
+| **Inclu** | **Exclu** |
+|---|---|
+| La gestion des inscriptions et l'émargement des joueurs intégrant le contrôle du paiement sur place (tarif de 8 € par tableau) : le système permet d'identifier clairement les joueurs en situation d'impayé bloquant leur participation et d'isoler cette liste. | L'accès direct à l'application par les joueurs ou les spectateurs (usage strictement interne à la table de marque). |
+| La génération et la gestion des poules (3 à 4 joueurs). | La gestion de la buvette et de la logistique matérielle (nombre physique de barrières ou de tables). |
+| La saisie des scores de poules et le calcul automatique des classements (règles de départage). | L'historisation multi-années des tournois au sein d'une même base de données active. |
+| La génération automatique du tableau final à élimination directe. |
+| L'attribution et le suivi des tables de match. |
+| L'affichage public des poules et des matchs via un écran local (sans dépendance Internet). |
+
 •	Inclus :
 
 o	La gestion des inscriptions et l'émargement des joueurs intégrant le contrôle du paiement sur place (tarif de 8 € par tableau) : le système permet d'identifier clairement les joueurs en situation d'impayé bloquant leur participation et d'isoler cette liste.
