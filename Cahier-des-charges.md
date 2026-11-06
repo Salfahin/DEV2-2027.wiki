@@ -173,6 +173,7 @@ c.	En cas d'égalité persistante, un tirage au sort est effectué par le juge-a
 ## 2.5. Données
 
 D-01 Joueur
+
 •	Contenu : Nom, Prénom, Club d'origine, Numéro de licence (indispensable pour l'export fédéral), Classement officiel / Nombre de points (si applicable), Statut de présence (Présent / Absent), Statut du paiement des 8 € (Payé / Impayé).
 
 •	Volume : Environ 100 joueurs par édition.
@@ -190,6 +191,7 @@ D-01 Joueur
 
 
 D-02 Poule
+
 •	Contenu : Numéro de poule, liste des joueurs rattachés (D-01), liste des matchs de la poule (D-03), classement actualisé selon les règles de victoires (RM-03) et de départage (RM-04).
 
 •	Volume : Environ 25 à 30 poules par tournoi.
@@ -203,6 +205,7 @@ D-02 Poule
 
 
 D-03 Match
+
 •	Contenu : Identifiant, Phase (Poule / 16e / 8e / Quarts / Demi / Finale), Joueur 1 (D-01), Joueur 2 (D-01), Table attribuée, Score détaillé par set, Vainqueur (D-01), Statut (À venir, En cours, Terminé).
 
 •	Volume : Environ 250 à 350 matchs au total sur la journée.
