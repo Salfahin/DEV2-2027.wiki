@@ -220,112 +220,139 @@ D-03 Match
 
 
 # 3. Exigences
-
-Une exigence est une condition **précise et vérifiable** que le système doit satisfaire. Elle répond soit à un besoin fonctionnel (ce que le système fait), soit à un autre impératif (la manière dont il fonctionne : performances, fiabilité, ...).
-
-
+ 
+Cette section reprend l'ensemble des conditions que le systeme doit satisfaire. Ces conditions vont devoir repondre a un besoin fonctionnel du client ou une precision par rapport à un de ces besoins.
+ 
 ## 3.1. Exigences fonctionnelles
-
-Une fonctionnalité est un service offert à un acteur. Elle est découpée en exigences, chacune précise et testable. Les fonctionnalités et exigences font référence aux règles métier et aux données par leurs identifiants.
-
+ 
 ### Vue d'ensemble
-
+ 
 Ce tableau reprend la liste de toutes les fonctionnalités, avec les intervenants concernés par chacune d'elle
-
-| ID     | Fonctionnalité            | Acteur(s) | Priorité        |
-| ------ | ------------------------- | --------- | --------------- |
-| *F-01* | *Réserver un rendez-vous* | *Patient* | *Indispensable* |
-| *F-02* | *...*                     | *...*     | *...*           |
-
-Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le permet).
-
-
+ 
+| ID | Fonctionnalité | Acteur(s) | Priorité |  
+| ------ | ------------------------- | --------- | --------------- |  
+| *F-01* | *Encoder un participant* | *organisateur* | *Indispensable* |  
+| *F-02* | *Avoir un classement des joueurs* | *organisateur* | *Indispensable* |  
+| *F-03* | *Generer des poules* | *organisateur* | *Indispensable* |  
+| *F-04* | *Generer le tableau final* | *organisateur* | *Indispensable* |
+ 
 ### Minimum Viable Product
-
-Le Minimum Viable Product est la première itération du projet : elle doit contenir le minimum de fonctionnalités possibles permettant d'offrir une plus-value au client.  
-Ce MVP doit permettre une première démo rapide au client et/ou aux utilisateurs afin de tester si le projet part dans la bonne direction.  Il s'agit en quelque sorte d'un prototype.  
-
-Pour définir le MVP : Listez la ou les fonctionnalités (ID et descriptif court) qui vous paraissent les plus prioritaires en terme de "business value", tout en constituant un produit cohérent bien que minimal.  Justifiez ce choix.  
-
-### F-01 — Nom de la fonctionnalité
-
-**Acteur(s) :** *...* 
-
-**Priorité :** *indispensable / souhaitable / optionnelle*
-
+ 
+### F-01 — Encoder un participant
+ 
+**Acteur(s) :** *organisateur*
+ 
+**Priorité :** *indispensable*
+ 
 #### Description
-
-*Exemple : le patient doit pouvoir réserver un rendez-vous, en indiquant le jour et l'heure sélectionnés et en indiquant la raison de ce rendez-vous parmi une liste (première consultation, suivi post-opératoire, consultation de contrôle : voir RM-05). Il doit également indiquer son nom et son adresse e-mail.*
-
+ 
+*L'organisateur doit pouvoir entrer un participant dans le programme avec les informations suivantes; Le nom, le prénom, le club, le numéro de licence et le classement fédéral.*
+ 
 #### Exigences
-
-- *EF-01.1 Le système affiche au patient les créneaux disponibles.*
-- *EF-01.2 Le système ne permet pas la réservation moins de deux heures avant le rendez-vous (RM-06).*
-- *EF-01.3 Un patient ne peut avoir qu'un seul rendez-vous à venir (RM-07).*
-- *EF-01.4 Le patient doit sélectionner un type de rendez-vous pour pouvoir valider la réservation.*
-- *EF-01.5 Le patient doit indiquer son nom et son adresse e-mail.*
-- *...*
-
+ 
+- *EF-01.1 Le système verifie que toutes les informations ont été encodées.*  
+- *EF-01.2 Le système verifie que le joueur n'est pas déja dans le programme grâce au numero de license.*
+ 
 #### Critères d'acceptation
-
-Les critères d'acceptation décrivent comment on vérifiera que les exigences sont satisfaites. Ils serviront lors de la vérification du projet par le client (phase de recette). Chaque critère décrit une situation concrète et le résultat attendu.
-
-**Au minimum un critère par exigence des fonctionnalités indispensables.** Pensez aux cas limites : que se passe-t-il exactement à la frontière d'une règle ?
-
-- *EF-01.2 : L'utilisateur souhaite prendre rendez-vous en urgence, pour le jour même. Il est 10h00. Deux créneaux sont libres : un à 11h00 et un à 17h00. Seul le créneau de 17h00 est réservable par l'utilisateur.*
-- *EF-01.3 : Un patient qui a déjà un rendez-vous à venir tente d'en réserver un second : la réservation est refusée, avec un message qui lui indique son rendez-vous existant.*
-- *...*
-
+ 
+- *EF-01.1 : L'organisateur encode un joueur sans club et le programme lui affiche un message d'erreur sans enregistrer le joueur.*  
+- *EF-01.2 : L'organisateur encode un joueur dont le numero de license existe deja dans le programme et le programme lui affiche un message d'erreur sans enregistrer le joueur.*
+ 
 #### Données impliquées
-
-Indique les données du référentiel (section 2.5) utilisées par la fonctionnalité, et l'opération effectuée.
-
-*Exemple : la fonctionnalité F-01 *
-- *consulte l'agenda du médecin (D-03) : rendez-vous déjà encodés et indisponibilités ;*
-- *crée un rendez-vous (D-02) ;*
-- *crée ou met à jour la fiche patient (D-01) : nom et adresse e-mail.*
-
+ 
+-   _Gérer les inscriptions et l'émargement (D-01)_
 #### Maquettes
-
-Éventuellement, maquettes des écrans d'encodage ou d'affichage. Elles illustrent le besoin ; elles n'imposent pas le design final, sauf accord explicite du client.
-
-### F-02 — Nom de la fonctionnalité
-
-**Acteur(s) :** **Priorité :**
-
+ 
+////
+ 
+### F-02 — Avoir un classement des joueurs
+ 
+**Acteur(s) :** *organisateur*
+ 
+**Priorité :** *indispensable*
+ 
 #### Description
-
+ 
+*Le programme genère un classement de tout les joueurs encodés.*
+ 
 #### Exigences
-
+ 
+- *EF-02.1 Le classement est correct*
+ 
 #### Critères d'acceptation
-
+ 
+- *EF-02.1 : L'organisateur demande la generation du classement et le classement correct apparait.*
+ 
 #### Données impliquées
-
+ 
+////
 #### Maquettes
-
+ 
+////
+ 
+### F-03 — Generer des poules
+ 
+**Acteur(s) :** *organisateur*
+ 
+**Priorité :** *indispensable*
+ 
+#### Description
+ 
+*L'organisateur doit pouvoir demander au programme de generr des poules de 3 ou 4 avec la liste de joueurs encodés.*
+ 
+#### Exigences
+ 
+- *EF-03.1 les poules sont faites en serpentin.*  
+- *EF-03.2 les poules possèdent entre 3 et 4 joueurs chacunes*  
+- *EF-03.3 le resultat de chaque match doit etre encodable*
+ 
+#### Critères d'acceptation
+ 
+- *EF-03.1 L'organisateur demande la création des poules et celle ci est bien faite en serpentin.*  
+- *EF-03.2 Si il y a 30 joueurs le programme genere 6 poules de 4 et 2 poules de 3*  
+- *EF-03.3 Dans une poule de 4 personnes le resultat des 6 matchs doit etre encodable*
+ 
+#### Données impliquées
+ 
+-   _Constituer et configurer les poules (D-02)_
+-   _Saisir les scores et attribuer les points (D-03)_
+-   _Calculer automatiquement les classements de poules (D-04)_
+ 
+#### Maquettes
+ 
+////
+ 
+### F-04 — Generer le tableau final
+ 
+**Acteur(s) :** *organisateur*
+ 
+**Priorité :** *indispensable*
+ 
+#### Description
+ 
+*L'organisateur demande au programme une fois la phase de pool finie de generer le tableau final.*
+ 
+#### Exigences
+ 
+- *EF-04.1 Le système reprend les 2 meilleurs de chaque pool et les ajoute au tableau.*
+ 
+#### Critères d'acceptation
+ 
+- *EF-04.1 tout les gagnants de chaque poules sont dans le tableau final*
+ 
+#### Données impliquées
+ 
+-   _Consulter le planning, les poules et les resultats (D-05)_
+-   _Generer et  gerer le tableau a elimination finale (D-06)_
+#### Maquettes
+ 
+////
+ 
 ## 3.2. Exigences non fonctionnelles
-
-Les exigences non fonctionnelles précisent la manière dont le système doit fonctionner, en termes de critères de qualité et de performances, indépendamment des fonctionnalités métier. Aspects couverts : sécurité, performance, disponibilité, maintenabilité, ergonomie, accessibilité, compatibilité...
-
-Les exigences non fonctionnelles doivent être précises et vérifiables. Leur formulation doit être non ambiguë et mesurable.
-
-*Exemples d'exigences non fonctionnelles claires :*
-
-- *ENF-xx Le système doit avoir un SLA de 99 % (être disponible 99 % du temps).*
-- *ENF-xx Toutes les fonctionnalités du MVP doivent être utilisables avec un lecteur d'écran (utilisateurs non-voyants).*
-- *ENF-xx La page d'accueil doit être chargée en moins d'une seconde pour 99 % des requêtes.*
-- *ENF-xx Le système doit tourner sur une machine disposant de 2 Go de mémoire vive.*
-
-*Exemples d'exigences non fonctionnelles floues :*
-
-- *ENF-xx Le système doit être rapide et fiable.*
-- *ENF-xxLe système doit tourner sur les navigateurs modernes.*
-
-Les exigences non fonctionnelles doivent également pouvoir être vérifiées. Pour chacune, indiquez comment.  Par exemple : 
-
-| ID | Exigence | Vérification |
-| --- | --- | --- |
-| *ENF-03* | *Page d'accueil chargée en moins d'une seconde* | *Mesure du temps de chargement sur 100 requêtes, avec la connexion du client* |
+ 
+| ID | Exigence | Vérification |  
+| --- | --- | --- |  
+| *ENF-??* | *??* | *??* |
 
 # 4. Contraintes
  
