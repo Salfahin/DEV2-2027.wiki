@@ -896,7 +896,7 @@ Jalons internes du projet, fixés par le cours :
 - **Suivi des anomalies.** Chaque anomalie est consignée dans une issue GitHub qui cite l’identifiant de l’exigence concernée (par exemple EF-11.3) et sa gravité (bloquante, majeure ou mineure).
 - **Conditions d’acceptation.** La version finale est acceptée lorsque tous les critères d’acceptation des fonctionnalités indispensables sont satisfaits et qu’aucune anomalie bloquante ou majeure n’est ouverte. Les anomalies mineures restantes sont listées et planifiées.
  
-# 8. Maintenance *(optionnel)*
+# 8. Maintenance
  
 - **Qui et jusqu’à quand.** L’équipe informatique (Groupe 2TL2-5) corrige les anomalies, c’est-à-dire les écarts par rapport au cahier des charges, signalées jusqu’à la défense du projet en janvier.
 - **Comment signaler.** Les anomalies sont signalées et suivies comme décrit en section 7 (issue GitHub citant l’identifiant de l’exigence et la gravité).
